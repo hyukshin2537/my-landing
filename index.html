@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>비개발자를 위한 클로드코드 입문</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #d97757;
+    --primary-dark: #b85a3e;
+    --bg: #faf9f5;
+    --text: #1a1a1a;
+    --muted: #5a5a5a;
+    --card: #ffffff;
+    --border: #e8e6df;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(250, 249, 245, 0.85);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .nav { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 700; font-size: 18px; color: var(--primary); }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--primary); }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    background: linear-gradient(180deg, #fdf4ec 0%, #f9e6d6 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(217, 119, 87, 0.1);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .accent { color: var(--primary); }
+  .hero p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 36px;
+  }
+  .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--card); }
+
+  /* Sections */
+  section { padding: 70px 0; }
+  .section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 50px;
+  }
+
+  /* Features */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  }
+  .feature .icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(217, 119, 87, 0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .feature h3 { font-size: 18px; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: 15px; }
+
+  /* Curriculum */
+  .curriculum {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .week {
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .week:last-child { border-bottom: none; }
+  .week:hover { background: var(--bg); }
+  .week-num {
+    background: var(--primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .week-content { flex: 1; }
+  .week-title { font-weight: 600; margin-bottom: 4px; }
+  .week-desc { color: var(--muted); font-size: 14px; }
+  .week-toggle {
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .week.open .week-toggle { transform: rotate(180deg); }
+  .week-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 28px;
+    background: var(--bg);
+  }
+  .week.open + .week-detail { max-height: 200px; padding: 16px 28px 22px 88px; }
+  .week-detail ul { color: var(--muted); font-size: 14px; padding-left: 20px; }
+
+  /* CTA */
+  .final-cta {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 70px 0;
+    text-align: center;
+  }
+  .final-cta h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .final-cta p { opacity: 0.9; margin-bottom: 28px; }
+  .final-cta .btn-primary {
+    background: white;
+    color: var(--primary);
+  }
+  .final-cta .btn-primary:hover { background: var(--bg); }
+
+  /* Footer */
+  footer {
+    padding: 32px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Claude Code 101</div>
+    <nav>
+      <ul>
+        <li><a href="#features">특징</a></li>
+        <li><a href="#curriculum">커리큘럼</a></li>
+        <li><a href="#apply">신청</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="badge">2026년 신규 개강</span>
+    <h1>코딩 몰라도 OK<br/><span class="accent">비개발자를 위한 클로드코드 입문</span></h1>
+    <p>
+      터미널이 무서웠던 분들도 괜찮아요. AI와 대화하며 만드는 첫 번째 자동화,
+      딱 4주만 투자하면 업무가 달라집니다.
+    </p>
+    <div class="cta-group">
+      <a href="#apply" class="btn btn-primary">수강 신청하기</a>
+      <a href="#curriculum" class="btn btn-ghost">커리큘럼 보기</a>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <h2 class="section-title">왜 이 강의여야 할까요?</h2>
+    <p class="section-sub">기획자, 마케터, 디자이너를 위해 처음부터 다시 설계했습니다</p>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">🎯</div>
+        <h3>실무 예제 중심</h3>
+        <p>엑셀 정리, 보고서 자동화, 데이터 수집 등 바로 써먹는 사례로 배웁니다.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">💬</div>
+        <h3>한국어로 친절하게</h3>
+        <p>영어 명령어 외울 필요 없이, 한국어로 자연스럽게 AI와 대화합니다.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>4주 완성 커리큘럼</h3>
+        <p>주 1회, 매주 2시간. 부담 없이 따라가다 보면 어느새 자동화 마스터.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛟</div>
+        <h3>1:1 질문 채널</h3>
+        <p>막혀도 괜찮아요. 전용 슬랙 채널에서 강사가 직접 답변해드립니다.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📂</div>
+        <h3>템플릿 무제한 제공</h3>
+        <p>수강생만 받을 수 있는 프롬프트 템플릿 50종을 평생 소장합니다.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🏆</div>
+        <h3>수료 인증서 발급</h3>
+        <p>최종 프로젝트를 완성하면 디지털 수료증을 LinkedIn에 추가할 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum" style="background: #f4f1ea;">
+  <div class="container">
+    <h2 class="section-title">4주 커리큘럼</h2>
+    <p class="section-sub">클릭하면 주차별 상세 내용을 볼 수 있어요</p>
+    <div class="curriculum" id="curriculum-list">
+      <!-- weeks rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="apply">
+  <div class="container">
+    <h2>지금 시작하면 늦지 않았습니다</h2>
+    <p>5월 모집 중 · 정원 30명 · 사전 지식 없어도 OK</p>
+    <a href="#" class="btn btn-primary" id="apply-btn">무료 OT 신청하기</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 비개발자를 위한 클로드코드 입문 · 문의: hello@example.com
+  </div>
+</footer>
+
+<script>
+  // Curriculum data
+  const weeks = [
+    {
+      title: '클로드코드 첫 만남',
+      desc: '설치부터 첫 번째 명령어까지, 두려움을 없애는 시간',
+      detail: ['설치와 환경 설정', '터미널 기본기', '첫 번째 대화 시도', '권한과 안전 사용법']
+    },
+    {
+      title: '파일과 폴더 다루기',
+      desc: 'AI에게 내 파일을 읽고 정리하게 만드는 방법',
+      detail: ['파일 읽기 / 쓰기', '여러 파일 한 번에 정리', '엑셀·CSV 자동화', '실습: 자료 폴더 청소하기']
+    },
+    {
+      title: '나만의 워크플로우 만들기',
+      desc: '반복 업무를 슬래시 커맨드로 자동화',
+      detail: ['슬래시 커맨드 만들기', '프롬프트 템플릿화', 'CLAUDE.md 활용', '실습: 주간 보고서 자동 생성']
+    },
+    {
+      title: '최종 프로젝트',
+      desc: '내 업무에 맞춘 자동화 도구 완성',
+      detail: ['프로젝트 기획', '단계별 구현', '동료에게 공유하기', '수료식 & 회고']
+    }
+  ];
+
+  const list = document.getElementById('curriculum-list');
+  weeks.forEach((w, i) => {
+    const week = document.createElement('div');
+    week.className = 'week';
+    week.innerHTML = `
+      <div class="week-num">${i + 1}</div>
+      <div class="week-content">
+        <div class="week-title">${w.title}</div>
+        <div class="week-desc">${w.desc}</div>
+      </div>
+      <div class="week-toggle">▼</div>
+    `;
+    const detail = document.createElement('div');
+    detail.className = 'week-detail';
+    detail.innerHTML = `<ul>${w.detail.map(d => `<li>${d}</li>`).join('')}</ul>`;
+
+    week.addEventListener('click', () => {
+      const isOpen = week.classList.contains('open');
+      document.querySelectorAll('.week').forEach(w => w.classList.remove('open'));
+      if (!isOpen) week.classList.add('open');
+    });
+
+    list.appendChild(week);
+    list.appendChild(detail);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        e.preventDefault();
+        document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Apply button
+  document.getElementById('apply-btn').addEventListener('click', e => {
+    e.preventDefault();
+    alert('OT 신청 폼으로 이동합니다! (데모)');
+  });
+</script>
+
+</body>
+</html>
